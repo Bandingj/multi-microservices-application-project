@@ -4,33 +4,33 @@ pipeline {
     stages {
         stage('eks deployment repo'){
             steps{
-                git branch: 'dev-sec-ops-cicd-pipeline-project-one', url: 'https://github.com/awanmbandi/realworld-microservice-project.git'
+                git branch: 'main', url: 'https://github.com/Bandingj/multi-microservices-application-project.git'
             }
         }
         stage('Terraform Init') {
             steps {
-                dir('eks-terraform') {
+                dir('configurations/project-archive/project_arch_v1/terraform/AWS/eks-cluster') {
                     sh 'terraform init --reconfigure'
                 }
             }
         }
         stage('Terraform Validate') {
             steps {
-                dir('eks-terraform') {
+                dir('configurations/project-archive/project_arch_v1/terraform/AWS/eks-cluster') {
                     sh 'terraform validate'
                 }
             }
         }
         stage('Terraform Plan') {
             steps {
-                dir('eks-terraform') {
+                dir('configurations/project-archive/project_arch_v1/terraform/AWS/eks-cluster') {
                     sh 'terraform plan'
                 }
             }
         }
         stage('Terraform Apply') {
             steps {
-                dir('eks-terraform') {
+                dir('configurations/project-archive/project_arch_v1/terraform/AWS/eks-cluster') {
                     sh 'terraform ${action} --auto-approve'
                 }
             }

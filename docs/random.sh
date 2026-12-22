@@ -23,7 +23,7 @@ git checkout app-loadgenerator-service   #12
 
 # Files to Update | Applies to All Microservices
 1. Update Jenkinsfiles               FILES  (Dockerhub Repo Username, and Slack Channel Name)
-  - Dockerhub Repo Username: replace `awanmbandi` with your Dockerhub username everywhere (All Microservices) (CTRL + F)
+  - Dockerhub Repo Username: replace the image namespace with your Dockerhub username everywhere (All Microservices) (CTRL + F)
   - Slack Channel Name (All Microservices)
 - test-env/deployment.yaml  FILES  (Dockerhub Repo Username)
 - prod-env/deployment.yaml  FILES  (Dockerhub Repo Username)

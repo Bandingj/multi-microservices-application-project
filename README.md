@@ -1,15 +1,18 @@
 # Microservice Web Application Project Architecture 
+
+Maintained by [Banding Drammeh Jawara](https://github.com/Bandingj).
+
 **Online Shopping Application:** This online shopping application was architected and built using cloud-first related principles and methodologies that promotes the adoption of application management strategies such as Microservices. The Online Shopping Application consists of about 11 microservices.
 
-![ProjectArch](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/%5BK8S%20Project%5D%20Multi-Service%20Application%20Project%20Arch.png)
+![ProjectArch](docs/img/runbook/%5BK8S%20Project%5D%20Multi-Service%20Application%20Project%20Arch.png)
 ***
 
 #### Jenkins Microservices MultiBranch CI/CD Pipeline Automation Arch | One
-![PipelineArch1](https://github.com/awanmbandi/realworld-microservice-project/blob/main/docs/architectures/%5BCI-CD%20Arch%201%5D%20Microservices%20CI-CD-1.png)
+![PipelineArch1](docs/architectures/%5BCI-CD%20Arch%201%5D%20Microservices%20CI-CD-1.png)
 
 ***
 #### Jenkins Microservices MultiBranch CI/CD Pipeline Automation Arch | Two
-![PipelineArch2](https://github.com/awanmbandi/realworld-microservice-project/blob/main/docs/architectures/%5BCI-CD%20Arch%202%5D%20Microservices%20CI-CD-2.png)
+![PipelineArch2](docs/architectures/%5BCI-CD%20Arch%202%5D%20Microservices%20CI-CD-2.png)
 
 ![Continuous Integration](https://github.com/GoogleCloudPlatform/microservices-demo/workflows/Continuous%20Integration%20-%20Main/Release/badge.svg)
 
@@ -18,7 +21,7 @@
     - Login to `Your GitHub Account`
     - Create a Repository called `multi-microservices-application-project`
     - Clone the Repository in the `Repository` directory/folder on your `local machine`
-    - Download the code in in this repository `"multi-microservices-application-project main branch"`: https://github.com/awanmbandi/realworld-microservice-project.git
+    - Download the code in in this repository `"multi-microservices-application-project main branch"`: https://github.com/Bandingj/multi-microservices-application-project.git
     - `Unzip` the `code/zipped file`
     - `Copy` and `Paste` everything `from the zipped file` into the `repository you cloned` in your local
     - Open your `Terminal`
@@ -29,7 +32,7 @@
     - Confirm that the code is now available on GitHub 
 2) Download the code from ALL the other BRANCHES as well
   - Create the following branches in the Repository, you just created above
-    * `app-ad-serverice`
+    * `app-ad-service`
     * `app-cart-service`
     * `app-checkout-service`
     * `app-currency-service`
@@ -41,13 +44,13 @@
     * `app-product-catalog-service`
     * `app-recommendation-service`
     * `app-shipping-service`
-  - Download the Source Code of each microservice, from their respective branches from this Repository https://github.com/awanmbandi/realworld-microservice-project.git
+  - Download the Source Code of each microservice, from their respective branches from this Repository https://github.com/Bandingj/multi-microservices-application-project.git
   - And Push the Code based on the Microservice to the specific Branch you Created for that Service.
 
 3) Create An IAM Profile/Role For The `Jenkins-CI` Server
 - Create an EC2 Service Role in IAM with AdministratorAccess Privilege 
 - Navigate to IAM
-![IAM!](https://github.com/awanmbandi/realworld-cicd-pipeline-project/blob/zdocs/images/Screen%20Shot%202023-10-03%20at%206.20.44%20PM.png)
+![IAM!](docs/img/runbook/Screen%20Shot%202023-10-03%20at%206.20.44%20PM.png)
     - Click on `Roles`
     - Click on `Create Role`
     - Select `Service Role`
@@ -69,7 +72,7 @@
         - What we actually need: `8080`, `9000` and `22` to `0.0.0.0/0`
     - Storage: Increase to `50 GB`
     - IAM instance profile: Select the `AWS-EC2-Administrator-Role`
-    - User data (Copy the following user data): https://github.com/awanmbandi/realworld-microservice-project/blob/main/installtions/installations.sh
+    - User data (Copy the following user data): https://github.com/Bandingj/multi-microservices-application-project/blob/main/installtions/installations.sh
     - Launch Instance
 
 #### ⚠️ NOTE:ALERT ⚠️
@@ -87,8 +90,8 @@ docker run -d --name PROVIDE_NAME_HERE -v sonarqube-volume:/opt/sonarqube/data -
 ```
 
 5) Slack 
-    - Go to the bellow Workspace and create a Private Slack Channel and name it "yourfirstname-jenkins-cicd-pipeline-alerts"
-    - Link: https://join.slack.com/t/jjtechtowerba-zuj7343/shared_invite/zt-24mgawshy-EhixQsRyVuCo8UD~AbhQYQ  
+    - Open your Slack workspace and create a Private Slack Channel and name it "yourfirstname-jenkins-cicd-pipeline-alerts"
+    - Link: https://slack.com/signin  
       - You can either join through the browser or your local Slack App
       - Create a `Private Channel` using the naming convention `YOUR_INITIAL--multi-microservices-alerts`
         - **NOTE:** *`(The Channel Name Must Be Unique, meaning it must be available for use)`*
@@ -100,7 +103,7 @@ docker run -d --name PROVIDE_NAME_HERE -v sonarqube-volume:/opt/sonarqube/data -
       - Click `Add Jenkins CI Integration`
       - Scrol Down and Click `SAVE SETTINGS/CONFIGURATIONS`
       - Leave this page open
-      ![SlackConfig!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/slack-multi-microservices-project.png)
+      ![SlackConfig!](docs/img/runbook/slack-multi-microservices-project.png)
 
 ### 5A) Verify the Following Services are running in the Jenkins Instance
 - SSH into the `Jenkins-CI` server
@@ -147,10 +150,10 @@ docker volume inspect volume sonarqube-volume
 - **NOTE:** *You Can As Well Deploy The Cluster Using Terraform From Your Local System*
 ```bash
 # Clone your project reporisoty
-git clone https://github.com/awanmbandi/realworld-microservice-project.git
+git clone https://github.com/Bandingj/multi-microservices-application-project.git
 
 # cd and checkout into the DevSecOps project branch
-cd realworld-microservice-project 
+cd multi-microservices-application-project 
 cd terraform/AWS/eks-cluster
 
 # Deploy EKS Environment
@@ -162,8 +165,8 @@ terraform apply --auto-approve
 - Then `Duplicate or Open` a New Console `Tab` and `Switch` to the `Ohio(us-east-2) Region`
 - Navigate to `EKS` and confirm that your Cluster was created successfully with the name `EKS_Cluster`
 - Also confirm there's no issue regarding your Terraform execution
-![JenkinsSetup1!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sdsdsdas.png)
-![JenkinsSetup2!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sfgsfs.png)
+![JenkinsSetup1!](docs/img/runbook/sdsdsdas.png)
+![JenkinsSetup2!](docs/img/runbook/sfgsfs.png)
 
 #### **⚠️`NOTE:ALERT!`⚠️:** FOLLOW THESE STEPS ONLY IF YOUR CLUSTER CREATION FAILED
 - If the Error Message says anything about `EKS IAM Roles` then...
@@ -211,7 +214,7 @@ kubectl get ns
   - Click on `Add Rule`
   - Port Number: `30000-32767`, `80`, `22` Source: `0.0.0.0/0`
   - Click on `SAVE`
-![EKS-Sec-Group-Ports](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sec_group.png)
+![EKS-Sec-Group-Ports](docs/img/runbook/sec_group.png)
 
 ### Jenkins setup
 1) #### Access Jenkins
@@ -220,7 +223,7 @@ kubectl get ns
         - Make sure you're still logged into your Jenkins Instance
         - Run the command: `sudo cat /var/lib/jenkins/secrets/initialAdminPassword`
         - Copy the password and login to Jenkins
-    ![JenkinsSetup1!](https://github.com/awanmbandi/realworld-cicd-pipeline-project/raw/zdocs/images/jenkins-signup.png) 
+    ![JenkinsSetup1!](docs/img/runbook/jenkins-signup.png) 
       - **`NOTE:`** Copy the Outputed Password and Paste in the `Administrator password` in Jenkins
     - Plugins: Choose `Install Suggested Plugings` 
     - Provide 
@@ -229,7 +232,7 @@ kubectl get ns
         - `Name` and `Email` can also be admin. You can use `admin` all, as its a poc.
     - Click `Continue`
     - Click on `Start using Jenkins`
-    ![JenkinsSetup2!](https://github.com/awanmbandi/realworld-cicd-pipeline-project/raw/zdocs/images/Screen%20Shot%202023-04-24%20at%208.49.43%20AM.png) 
+    ![JenkinsSetup2!](docs/img/runbook/Screen%20Shot%202023-04-24%20at%208.49.43%20AM.png) 
 
 2)  #### Plugin installations:
     - Click on `Manage Jenkins`
@@ -259,13 +262,13 @@ kubectl get ns
     - Click on `Install`
     - Once all plugins are installed
     - Select/Check the Box **`Restart Jenkins when installation is complete and no jobs are running`**
-    ![PluginInstallation!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/afda.png)
+    ![PluginInstallation!](docs/img/runbook/afda.png)
     - Refresh your Browser and Log back into Jenkins
     - Once you log back into Jenkins
 
 3)  #### Global tools configuration:
     - Click on Manage Jenkins -->> Global Tool Configuration
-    ![JDKSetup!](https://github.com/awanmbandi/realworld-cicd-pipeline-project/blob/zdocs/images/sdsdsdsdsd.png)
+    ![JDKSetup!](docs/img/runbook/sdsdsdsdsd.png)
 
     - **JDK** 
         - Click on `Add JDK` -->> Make sure **Install automatically** is enabled 
@@ -276,20 +279,20 @@ kubectl get ns
         * Select `Install from adoptium.net` 
         * Version: **`jdk-17.0.8.1+1`**
 
-        ![JDKSetup!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sdfbdasb.png)
+        ![JDKSetup!](docs/img/runbook/sdfbdasb.png)
     
     - **Gradle Installation**
       - Click on `Add Gradle`
       - Name: `Gradle`
       - Enable `Install automatically`
       - Version: `8.8`
-      ![GradleInstallation!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/gradle-setup.png)
+      ![GradleInstallation!](docs/img/runbook/gradle-setup.png)
 
     - **SonarQube Scanner** 
       - Click on `Add SonarQube Scanner` 
       - Name: `SonarScanner`
       - Enable: `Install automatically` 
-      ![SonarQubeScanner!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/dcsdsvsvd.png)
+      ![SonarQubeScanner!](docs/img/runbook/dcsdsvsvd.png)
 
     - **Snyk Installations** 
       - Click on ``Add Snyk`
@@ -298,7 +301,7 @@ kubectl get ns
         - Version: `latest`
         - Update policy interval (hours): `24`
         - OS platform architecture: `Auto-detection`
-      ![SnykInstallation!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/snyk-install.png)
+      ![SnykInstallation!](docs/img/runbook/snyk-install.png)
     
     - **Docker installations** 
       - Click on `Add Docker` 
@@ -307,7 +310,7 @@ kubectl get ns
         - Select `Download from docker.com`
         - Docker version: `latest`
       - Enable: `Install automatically` 
-      ![SonarQubeScanner!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/svfdsv.png)
+      ![SonarQubeScanner!](docs/img/runbook/svfdsv.png)
 
 4)  #### Credentials setup(SonarQube, Slack, DockerHub, Kubernetes and ZAP):
     - Click on `Manage Jenkins`
@@ -383,7 +386,7 @@ kubectl get ns
               - Click on `Projects` *(Create the `app-ad-serverice` microservice test project)*
                 - Project display name: `app-ad-serverice`
                 - Display key: `app-ad-serverice`
-                - Main branch name: `app-ad-serverice` 
+                - Main branch name: `app-ad-service` 
               - Click on `Set Up`
 
             - Generate a `Global Analysis Token`    *This is the Token you need for Authorization*
@@ -394,7 +397,7 @@ kubectl get ns
                 - Name: `microservices-web-app-token`
                 - Type: `Global Analysis Token`
                 - Expires in: `30 days`
-              ![Sonar!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sdsdsddsd.png) 
+              ![Sonar!](docs/img/runbook/sdsdsddsd.png) 
               - Click on `GENERATE`
               - NOTE: *`Save The Token Somewhere...`*
 
@@ -412,7 +415,7 @@ kubectl get ns
 
       2)  ##### Slack secret token (slack-token)
           - ###### Get The Slack Token: 
-              - Slack: https://join.slack.com/t/jjtechtowerba-zuj7343/shared_invite/zt-24mgawshy-EhixQsRyVuCo8UD~AbhQYQ
+              - Slack: https://slack.com/signin
               - Navigate to the Slack "Channel you created": `YOUR_INITIAL-devsecops-cicd-alerts`
               - Click on your `Channel Drop Down`
               - Click on `Integrations` and Click on `Add an App`
@@ -512,7 +515,7 @@ kubectl get ns
             - ID: ``Snyk-API-Token``
             - Description: `Snyk-API-Token`
             - Click on `Create`
-        ![KubeCredential!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/credentials-jenkins.png)
+        ![KubeCredential!](docs/img/runbook/credentials-jenkins.png)
 
 3)  #### Configure system:    
     1)  - Click on ``Manage Jenkins`` 
@@ -521,7 +524,7 @@ kubectl get ns
         - Name: `Sonar-Server`
         - Server URL: http://YOUR_JENKINS_PRIVATE_IP:9000
         - Server authentication token: Select `SonarQube-Credential`
-        ![SonarQubeServerSetup!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/vfsvfs.png)
+        ![SonarQubeServerSetup!](docs/img/runbook/vfsvfs.png)
 
     2)  - Still on `Manage Jenkins` and `Configure System`
         - Scroll down to the `Slack` Section (at the very bottom)
@@ -532,7 +535,7 @@ kubectl get ns
             - Default channel / member id: `#PROVIDE_YOUR_CHANNEL_NAME_HERE`
             - Click on `Test Connection`
             - Click on `Apply` and `Save`
-        ![SlackSetup!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sdgsdfg.png)
+        ![SlackSetup!](docs/img/runbook/sdgsdfg.png)
 
 ### Pipeline creation (Make Sure To Make The Following Updates First)
 - UPDATE YOUR ``Jenkinsfiles...``
@@ -583,17 +586,17 @@ kubectl get ns
 ### Navigate Back To Jenkins and Confirm That All 12 Pipeline Jobs Are Running (11 Microservices Jobs and 1 DB Job)
   - Click on the `Jenkins Pipeline Job Name`
   - Click on `Scan Multibranch Pipeline Now`
-  ![MicroservicesPipelineJobs](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/scan_all_branch_pipelines.png)
+  ![MicroservicesPipelineJobs](docs/img/runbook/scan_all_branch_pipelines.png)
 
 ### Confirm That All Microservices Branch Pipelines Succeeded (If Not, Troubleshoot)
-![MicroservicesPipelineJobs](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/piepline1.png)
-![MicroservicesPipelineJobs](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/piepline2.png)
+![MicroservicesPipelineJobs](docs/img/runbook/piepline1.png)
+![MicroservicesPipelineJobs](docs/img/runbook/piepline2.png)
 
 ### SonarQube Code Inspection Result For All Microservices Source Code
-  ![SonarQubeResult!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sonarqube-test.png)
+  ![SonarQubeResult!](docs/img/runbook/sonarqube-test.png)
 
 ### Also Confirm You Have All Service Deployment/Docker Artifacts In DockerHub
-![DockerHubImages](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/microservices-artifacts.png)
+![DockerHubImages](docs/img/runbook/microservices-artifacts.png)
 
 ### PERFORM THE DEPLOYMENT IN THE STAGING ENVIRONMENT/NAMESPACE (EKS CLUSTER)
 - To perform the DEPLOYMENT in the staging Envrionment 
@@ -617,7 +620,7 @@ kubectl get ns
   - SSH Back into your `Jenkins-CI` Server
       - RUN: `kubectl get svc -n test-env`
       - **NOTE:** COPY the Exposed `NodePort Pod Number`
-      ![NodeportTestEnv](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/dssdsdsdsasasfdghjkjnbf.png)
+      ![NodeportTestEnv](docs/img/runbook/dssdsdsdsasasfdghjkjnbf.png)
   
   - Access The Application Running in the `Test Environment` within the Cluster
   - `Update` the EKS Cluster Security Group ***(If you've not already)***
@@ -629,7 +632,7 @@ kubectl get ns
   ![TestEnv]()
 
   - Stage Deployment Succeeded
-  ![TestEnv](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/piepline2.png)
+  ![TestEnv](docs/img/runbook/piepline2.png)
 
 ### PERFORM THE DEPLOYMENT NOW TO THE PRODUCTION ENVIRONMENT/NAMESPACE (EKS CLUSTER)
 - To perform the DEPLOYMENT to the Prod Envrionment 
@@ -658,16 +661,16 @@ kubectl get ns
       ![TestEnv]()
 
   - SonarQube Code Inspection Result For All Microservices Source Code
-  ![SonarQubeResult!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sonarqube-test.png)
+  ![SonarQubeResult!](docs/img/runbook/sonarqube-test.png)
 
   - Snyk SCA Test Result
-  ![SnykResult!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/snyk-sdcsvbfgddx.png)
+  ![SnykResult!](docs/img/runbook/snyk-sdcsvbfgddx.png)
 
   - Test/Scan Dockerfiles with Open Policy Agent (OPA)
-  ![OPATest!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/OPA-Analysis.png)
+  ![OPATest!](docs/img/runbook/OPA-Analysis.png)
 
   - Slack Continuous Feedback Alert
-  ![SlackResult!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/asasasdsffghgjkjhjtyreew.png)
+  ![SlackResult!](docs/img/runbook/asasasdsffghgjkjhjtyreew.png)
 
 ### Congratulations Your Deployment Was Successful
 

@@ -1,5 +1,5 @@
 # Multi-Microservice Application Project Architecture
-![ProjectArch](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/%5BK8S%20Project%5D%20Multi-Service%20Application%20Project%20Arch%20(1).png)
+![ProjectArch](../../../docs/img/runbook/%5BK8S%20Project%5D%20Multi-Service%20Application%20Project%20Arch%20%281%29.png)
 
 <p align="center">
 <img src="/src/frontend/static/icons/Hipster_HeroLogoMaroon.svg" width="300" alt="Online Boutique" />
@@ -27,12 +27,12 @@ If you’re using this demo, please **★Star** this repository to show your int
 | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | [![Screenshot of store homepage](/docs/img/online-boutique-frontend-1.png)](/docs/img/online-boutique-frontend-1.png) | [![Screenshot of checkout screen](/docs/img/online-boutique-frontend-2.png)](/docs/img/online-boutique-frontend-2.png) |
 
-1) Create a GitHub Repository with the name `realworld-microservice-project` and push the code in this branch *(main)* to your remote repository (your newly created repository). 
+1) Create a GitHub Repository with the name `multi-microservices-application-project` and push the code in this branch *(main)* to your remote repository (your newly created repository). 
     - Go to GitHub: https://github.com
     - Login to `Your GitHub Account`
-    - Create a Repository called `realworld-microservice-project`
+    - Create a Repository called `multi-microservices-application-project`
     - Clone the Repository in the `Repository` directory/folder on your `local machine`
-    - Download the code in in this repository `"realworld-microservice-project main branch"`: https://github.com/awanmbandi/realworld-microservice-project.git
+    - Download the code in in this repository `"multi-microservices-application-project main branch"`: https://github.com/Bandingj/multi-microservices-application-project.git
     - `Unzip` the `code/zipped file`
     - `Copy` and `Paste` everything `from the zipped file` into the `repository you cloned` in your local
     - Open your `Terminal`
@@ -45,7 +45,7 @@ If you’re using this demo, please **★Star** this repository to show your int
 3) Create An IAM Profile/Role For The `Jenkins-CI` Server
 - Create an EC2 Service Role in IAM with AdministratorAccess Privilege 
 - Navigate to IAM
-![IAM!](https://github.com/awanmbandi/realworld-cicd-pipeline-project/blob/zdocs/images/Screen%20Shot%202023-10-03%20at%206.20.44%20PM.png)
+![IAM!](../../../docs/img/runbook/Screen%20Shot%202023-10-03%20at%206.20.44%20PM.png)
     - Click on `Roles`
     - Click on `Create Role`
     - Select `Service Role`
@@ -66,7 +66,7 @@ If you’re using this demo, please **★Star** this repository to show your int
         - What we actually need: `8080`, `9000` and `22` to `0.0.0.0/0`
     - Storage: Increase to `50 GB`
     - IAM instance profile: Select the `AWS-EC2FullAccess-Role`
-    - User data (Copy the following user data): https://github.com/awanmbandi/realworld-microservice-project/blob/dev-sec-ops-cicd-pipeline-project-one/installations.sh
+    - User data (Copy the following user data): https://github.com/Bandingj/multi-microservices-application-project/blob/main/installtions/installations.sh
     - Launch Instance
 
 #### ⚠️ NOTE:ALERT ⚠️
@@ -121,10 +121,10 @@ docker volume inspect volume sonarqube-volume
 - Run the following commands to deploy the `EKS Cluster` in the `Jenkins-CI`
 ```bash
 # Clone your project reporisoty
-git clone https://github.com/awanmbandi/realworld-microservice-project.git
+git clone https://github.com/Bandingj/multi-microservices-application-project.git
 
 # cd and checkout into the DevSecOps project branch
-cd realworld-microservice-project 
+cd multi-microservices-application-project 
 cd terraform/AWS/eks-cluster
 
 # Deploy EKS Environment
@@ -134,8 +134,8 @@ terraform apply --auto-approve
 ```
 - Navigate to `EKS` and confirm your Cluster was created successfully
 - Also confirmthere's no issue regarding your Terraform execution
-![JenkinsSetup1!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sdsdsdas.png)
-![JenkinsSetup2!](https://github.com/awanmbandi/realworld-microservice-project/blob/zdocs/images/sfgsfs.png)
+![JenkinsSetup1!](../../../docs/img/runbook/sdsdsdas.png)
+![JenkinsSetup2!](../../../docs/img/runbook/sfgsfs.png)
 
 ### 5C) Once The Cluster Deployment Completes, Go Ahead and Enable The OIDC Connector/Provider
 ```bash
